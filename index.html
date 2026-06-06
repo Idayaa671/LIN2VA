@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LIN2VA - Asesmen HOTS SPLDV</title>
+
+<meta name="description"
+content="LIN2VA adalah media asesmen HOTS SPLDV berbasis web untuk meningkatkan kemampuan berpikir kritis dan pemecahan masalah matematis siswa SMP.">
+
+<meta name="author" content="Idayya671">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="icon" href="assets/logo.png">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- SheetJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- CREDIT -->
+<div class="app-credit">
+    Developed by <strong>Idayya671</strong>
+</div>
+
+<!-- BACKGROUND -->
+<div class="bg-animation">
+    <span>x + y = 10</span>
+    <span>2x - y = 5</span>
+    <span>x = ?</span>
+    <span>3x + 2y</span>
+    <span>SPLDV</span>
+    <span>x + y</span>
+</div>
+
+<!-- HEADER -->
+<header>
+
+    <h1>📘 LIN2VA</h1>
+
+    <p>
+        Asesmen HOTS Sistem Persamaan Linear Dua Variabel (SPLDV)
+    </p>
+
+</header>
+
+<div class="container">
+
+    <!-- ================= HOME ================= -->
+
+    <section id="start-screen" class="card fade-in">
+
+        <div class="math-icon">
+            📊
+        </div>
+
+        <h2>Selamat Datang 👋</h2>
+
+        <p>
+            Uji kemampuan berpikir kritis, evaluasi, dan kreasi
+            dalam menyelesaikan masalah SPLDV.
+        </p>
+
+        <!-- INDIKATOR -->
+
+        <div class="indikator-box">
+
+            <h3>📋 Indikator Penilaian HOTS</h3>
+
+            <div class="indikator-grid">
+
+                <!-- C4 -->
+
+                <div class="indikator-item c4">
+
+                    <div class="indikator-header">
+
+                        <span class="badge-level">C4</span>
+
+                        <span class="level-name">
+                            ANALISIS
+                        </span>
+
+                    </div>
+
+                    <ul>
+                        <li>Menganalisis model SPLDV</li>
+                        <li>Menganalisis kesalahan penyelesaian</li>
+                        <li>Mengidentifikasi makna solusi</li>
+                        <li>Mengecek hubungan antar variabel</li>
+                    </ul>
+
+                </div>
+
+                <!-- C5 -->
+
+                <div class="indikator-item c5">
+
+                    <div class="indikator-header">
+
+                        <span class="badge-level">C5</span>
+
+                        <span class="level-name">
+                            EVALUASI
+                        </span>
+
+                    </div>
+
+                    <ul>
+                        <li>Menilai metode SPLDV</li>
+                        <li>Membandingkan strategi</li>
+                        <li>Memvalidasi hasil</li>
+                        <li>Mengevaluasi kewajaran solusi</li>
+                    </ul>
+
+                </div>
+
+                <!-- C6 -->
+
+                <div class="indikator-item c6">
+
+                    <div class="indikator-header">
+
+                        <span class="badge-level">C6</span>
+
+                        <span class="level-name">
+                            KREASI
+                        </span>
+
+                    </div>
+
+                    <ul>
+                        <li>Membuat soal SPLDV</li>
+                        <li>Menyusun model matematika</li>
+                        <li>Mengembangkan solusi kreatif</li>
+                        <li>Mengkonstruksi persamaan</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- STRUKTUR -->
+
+            <div class="struktur-asesmen">
+
+                <h4>📝 Struktur Asesmen</h4>
+
+                <div class="struktur-grid">
+
+                    <div class="str-item">
+
+                        <span class="str-icon">📌</span>
+
+                        <div>
+
+                            <b>15 Pilihan Ganda</b>
+
+                            <small>
+                                C4 (5) · C5 (5) · C6 (5)
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="str-item">
+
+                        <span class="str-icon">✍️</span>
+
+                        <div>
+
+                            <b>5 Soal Uraian</b>
+
+                            <small>
+                                C4 (2) · C5 (2) · C6 (1)
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="str-item">
+
+                        <span class="str-icon">⏱️</span>
+
+                        <div>
+
+                            <b>Durasi</b>
+
+                            <small>
+                                PG 60 detik · Esai 120 detik
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+
+        <input
+            type="text"
+            id="nama"
+            placeholder="Masukkan Nama Lengkap">
+
+        <input
+            type="text"
+            id="kelas"
+            placeholder="Masukkan Kelas">
+
+        <button onclick="mulaiQuiz()">
+            🚀 Mulai Asesmen
+        </button>
+
+        <button onclick="showDashboard()">
+            📊 Dashboard Nilai
+        </button>
+
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+
+    <section
+        id="quiz-screen"
+        class="card hidden fade-in">
+
+        <div id="timer-box">
+
+            ⏳ Waktu:
+            <span id="timer">60</span>
+            detik
+
+        </div>
+
+        <div class="top-bar">
+
+            <span id="nomor"></span>
+
+            <span id="score">
+                Skor: 0
+            </span>
+
+        </div>
+
+        <div
+            class="progress-label"
+            id="progress-label">
+
+            Progres: 0 / 20 soal
+
+        </div>
+
+        <div class="progress-box">
+
+            <div id="progress"></div>
+
+        </div>
+
+        <div
+            id="soal-badge"
+            class="soal-badge">
+        </div>
+
+        <h3 id="question"></h3>
+
+        <div id="options"></div>
+
+        <div
+            id="feedback"
+            class="feedback hidden">
+        </div>
+
+        <div
+            id="feedback-countdown"
+            class="feedback-countdown hidden">
+        </div>
+
+        <div
+            id="essay-box"
+            class="hidden">
+
+            <textarea
+                id="essay-answer"
+                placeholder="Tuliskan jawabanmu di sini...">
+            </textarea>
+
+            <button onclick="submitEssay()">
+                📝 Kirim Jawaban
+            </button>
+
+        </div>
+
+        <button
+            id="nextBtn"
+            class="hidden">
+
+            Soal Berikutnya
+
+        </button>
+
+    </section>
+
+    <!-- ================= HASIL ================= -->
+
+    <section
+        id="result-screen"
+        class="card hidden fade-in">
+
+        <div class="result-icon">
+            🎉
+        </div>
+
+        <h2>Asesmen Selesai</h2>
+
+        <h3 id="finalName"></h3>
+
+        <p id="finalClass"></p>
+
+        <div id="finalScore"></div>
+
+        <p id="motivasi"></p>
+
+        <div id="detail-penilaian"></div>
+
+    </section>
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section
+        id="dashboard-screen"
+        class="card hidden fade-in">
+
+        <h2>
+            📊 Dashboard Hasil Siswa
+        </h2>
+
+        <p>
+            Rekapitulasi hasil asesmen HOTS SPLDV
+        </p>
+
+        <div
+            id="cloud-status"
+            class="cloud-status">
+
+            ☁️ Menghubungkan database...
+
+        </div>
+
+        <!-- Grafik -->
+
+        <canvas
+            id="nilaiChart"
+            height="120">
+        </canvas>
+
+        <br>
+
+        <!-- Data -->
+
+        <div id="dashboard-data"></div>
+
+        <br>
+
+        <button onclick="kembaliHome()">
+            🏠 Kembali
+        </button>
+
+        <button onclick="hapusDashboard()">
+            🗑 Hapus Data
+        </button>
+
+        <button onclick="exportExcel()">
+            📥 Export Excel
+        </button>
+
+    </section>
+
+</div>
+
+<!-- CONFIG -->
+<script src="config.js"></script>
+
+<!-- GOOGLE SHEETS -->
+<script src="sheets.js"></script>
+
+<!-- DASHBOARD -->
+<script src="dashboard.js"></script>
+
+<!-- MAIN APP -->
+<script src="script.js"></script>
+
+</body>
+</html>
